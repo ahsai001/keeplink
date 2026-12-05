@@ -1,0 +1,15 @@
+[Unit]
+Description=KeepLink Gateway (Zero-Downtime Blue/Green Router)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/keeplink
+ExecStart=/opt/keeplink/keeplink-gateway-linux -config /opt/keeplink/gateway.json -no-browser
+Restart=always
+RestartSec=2
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

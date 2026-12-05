@@ -1,0 +1,13 @@
+{
+  "listen": "0.0.0.0:19433",
+  "dashboard_listen": "127.0.0.1:19436",
+  "open_dashboard": true,
+  "tls_enable": true,
+  "tls_cert": "keeplink.crt",
+  "tls_key": "keeplink.key",
+  "active_slot": "blue",
+  "slots": {
+    "blue": "127.0.0.1:29433",
+    "green": "127.0.0.1:29434"
+  }
+}

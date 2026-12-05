@@ -1,0 +1,15 @@
+{
+  "listen": "0.0.0.0:19433",
+  "status_listen": "127.0.0.1:19435",
+  "open_dashboard": true,
+  "targets": {
+    "tenant-a": "10.0.0.10:1433",
+    "tenant-b": "10.0.0.10:1433"
+  },
+  "tokens": {
+    "CHANGE_ME_RANDOM_TOKEN_TENANT_A": ["tenant-a"],
+    "CHANGE_ME_RANDOM_TOKEN_TENANT_B": ["tenant-b"]
+  },
+  "session_ttl_sec": 180,
+  "buffer_bytes": 16777216
+}

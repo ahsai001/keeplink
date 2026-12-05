@@ -1,0 +1,6 @@
+dist/
+*.exe
+*.log
+*.crt
+*.key
+.DS_Store

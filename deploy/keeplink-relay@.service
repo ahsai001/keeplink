@@ -1,0 +1,15 @@
+[Unit]
+Description=KeepLink Relay (%i)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/keeplink
+ExecStart=/opt/keeplink/keeplink-relay-linux -config /opt/keeplink/relay-%i.json -no-browser
+Restart=always
+RestartSec=2
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
