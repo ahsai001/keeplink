@@ -11,6 +11,7 @@ import (
 	"runtime"
 	"syscall"
 
+	"keeplink/internal/protocol"
 	"keeplink/internal/relay"
 )
 
@@ -40,8 +41,8 @@ func main() {
 	if err := srv.Start(); err != nil {
 		log.Fatalf("failed to start relay: %v", err)
 	}
-	log.Printf("KeepLink Relay listening on %s (targets=%v, ttl=%ds, status=http://%s)",
-		srv.Addr(), cfg.Targets, cfg.SessionTTLSec, cfg.StatusListen)
+	log.Printf("KeepLink Relay %s listening on %s (targets=%v, ttl=%ds, status=http://%s)",
+		protocol.Version, srv.Addr(), cfg.Targets, cfg.SessionTTLSec, cfg.StatusListen)
 
 	shouldOpen := cfg.StatusListen != "" && !*noBrowser && (cfg.OpenDashboard == nil || *cfg.OpenDashboard)
 	if shouldOpen {

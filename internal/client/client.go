@@ -37,6 +37,7 @@ type sessionEntry struct {
 }
 
 type StatusSnapshot struct {
+	Version          string `json:"version"`
 	Listen           string `json:"listen"`
 	StatusListen     string `json:"status_listen"`
 	RelayAddr        string `json:"relay_addr"`
@@ -152,6 +153,7 @@ func (c *Client) Snapshot() StatusSnapshot {
 	c.cfgMu.RUnlock()
 
 	return StatusSnapshot{
+		Version:          protocol.Version,
 		Listen:           cfgCopy.Listen,
 		StatusListen:     cfgCopy.StatusListen,
 		RelayAddr:        cfgCopy.RelayAddr,
@@ -493,7 +495,7 @@ const statusPageHTML = `<!doctype html>
 </head>
 <body>
 <div class="card">
-  <h2>KeepLink Proxy</h2>
+  <h2>KeepLink Proxy <span id="ver" style="font-size:12px;color:#94a3b8;font-weight:500;"></span></h2>
   <div class="row"><span>Status</span><span id="status" class="badge idle">Loading...</span></div>
   <div class="row"><span>Local Listen</span><span id="listen">-</span></div>
   <div class="row"><span>Gateway Address</span><span id="relay">-</span></div>
@@ -521,6 +523,7 @@ async function refresh() {
   try {
     const r = await fetch('/api/status');
     const d = await r.json();
+    document.getElementById('ver').textContent = d.version || 'dev';
     const st = document.getElementById('status');
     st.textContent = d.status;
     st.className = 'badge ' + (d.reconnecting > 0 ? 'warn' : (d.active_sessions > 0 ? 'ok' : 'idle'));

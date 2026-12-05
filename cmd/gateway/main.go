@@ -12,6 +12,7 @@ import (
 	"syscall"
 
 	"keeplink/internal/gateway"
+	"keeplink/internal/protocol"
 )
 
 func main() {
@@ -43,8 +44,8 @@ func main() {
 	if err := gw.Start(); err != nil {
 		log.Fatalf("failed to start gateway: %v", err)
 	}
-	log.Printf("KeepLink Gateway listening on %s (active=%s, slots=%v, dashboard=http://%s)",
-		gw.Addr(), cfg.ActiveSlot, cfg.Slots, cfg.DashboardListen)
+	log.Printf("KeepLink Gateway %s listening on %s (active=%s, slots=%v, dashboard=http://%s)",
+		protocol.Version, gw.Addr(), cfg.ActiveSlot, cfg.Slots, cfg.DashboardListen)
 
 	shouldOpen := cfg.DashboardListen != "" && !*noBrowser && (cfg.OpenDashboard == nil || *cfg.OpenDashboard)
 	if shouldOpen {

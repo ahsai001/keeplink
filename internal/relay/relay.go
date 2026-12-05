@@ -50,6 +50,7 @@ type SessionInfo struct {
 }
 
 type StatusSnapshot struct {
+	Version          string              `json:"version"`
 	Listen           string              `json:"listen"`
 	StatusListen     string              `json:"status_listen"`
 	OpenDashboard    bool                `json:"open_dashboard"`
@@ -196,6 +197,7 @@ func (s *Server) Snapshot() StatusSnapshot {
 	s.cfgMu.RUnlock()
 
 	return StatusSnapshot{
+		Version:          protocol.Version,
 		Listen:           cfgCopy.Listen,
 		StatusListen:     cfgCopy.StatusListen,
 		OpenDashboard:    openDash,
@@ -730,7 +732,7 @@ const relayDashboardHTML = `<!doctype html>
 <body>
 <div class="wrap">
   <div class="card">
-    <h2>KeepLink Relay — Status &amp; Token Dashboard</h2>
+    <h2>KeepLink Relay — Status &amp; Token Dashboard <span id="ver" style="font-size:12px;color:#94a3b8;font-weight:500;"></span></h2>
     <div id="meta" style="font-size:13px;color:#94a3b8;">Loading...</div>
     <div class="grid">
       <div class="stat"><div class="num" id="active">0</div><div class="lbl">Total Sessions</div></div>
@@ -788,6 +790,7 @@ async function refresh() {
   try {
     const r = await fetch('/api/status');
     const d = await r.json();
+    document.getElementById('ver').textContent = d.version || 'dev';
     document.getElementById('meta').textContent = 'Listen: ' + d.listen + ' | Session TTL: ' + d.session_ttl_sec + 's | Targets: ' + Object.keys(d.targets || {}).join(', ');
     document.getElementById('active').textContent = d.active_sessions;
     document.getElementById('conn').textContent = d.connected_tunnels;

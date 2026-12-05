@@ -45,6 +45,7 @@ type SlotStatus struct {
 }
 
 type StatusSnapshot struct {
+	Version         string       `json:"version"`
 	Listen          string       `json:"listen"`
 	DashboardListen string       `json:"dashboard_listen"`
 	OpenDashboard   bool         `json:"open_dashboard"`
@@ -280,6 +281,7 @@ func (g *Gateway) Snapshot() StatusSnapshot {
 	}
 	openDash := g.cfg.OpenDashboard == nil || *g.cfg.OpenDashboard
 	return StatusSnapshot{
+		Version:         protocol.Version,
 		Listen:          g.cfg.Listen,
 		DashboardListen: g.cfg.DashboardListen,
 		OpenDashboard:   openDash,
@@ -571,7 +573,7 @@ const gatewayDashboardHTML = `<!doctype html>
 <body>
 <div class="wrap">
   <div class="card">
-    <h2>KeepLink Gateway (Zero-Downtime Switch)</h2>
+    <h2>KeepLink Gateway (Zero-Downtime Switch) <span id="ver" style="font-size:12px;color:#94a3b8;font-weight:500;"></span></h2>
     <div class="sub" id="meta">Loading...</div>
     <div class="slots" id="slots"></div>
   </div>
@@ -600,6 +602,7 @@ async function refresh() {
   try {
     const r = await fetch('/api/status');
     const d = await r.json();
+    document.getElementById('ver').textContent = d.version || 'dev';
     document.getElementById('meta').innerHTML =
       'Public Listen: <code>' + d.listen + '</code> | Active Slot: <strong>' + d.active_slot.toUpperCase() + '</strong>' +
       (d.tls_enabled ? ' | <span class="badge ok">TLS 1.3 SECURE</span><br><span style="font-size:11px;color:#94a3b8;">SHA-256 Pin: <code>' + d.tls_fingerprint + '</code></span>' : ' | <span class="badge down">PLAIN TCP</span>');

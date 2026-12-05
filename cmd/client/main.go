@@ -10,6 +10,7 @@ import (
 	"syscall"
 
 	"keeplink/internal/client"
+	"keeplink/internal/protocol"
 )
 
 func main() {
@@ -38,8 +39,8 @@ func main() {
 	if err := cli.Start(); err != nil {
 		log.Fatalf("failed to start client proxy: %v", err)
 	}
-	log.Printf("KeepLink Client listening on %s -> relay %s (target=%s, status=http://%s)",
-		cli.Addr(), cfg.RelayAddr, cfg.Target, cfg.StatusListen)
+	log.Printf("KeepLink Client %s listening on %s -> gateway %s (status=http://%s)",
+		protocol.Version, cli.Addr(), cfg.RelayAddr, cfg.StatusListen)
 
 	doneCh := make(chan struct{})
 	sigCh := make(chan os.Signal, 1)

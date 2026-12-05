@@ -26,6 +26,9 @@ const (
 const maxFrameSize = 4 * 1024 * 1024 // 4 MiB safety cap
 
 var (
+	// Version is set at build time via -ldflags "-X keeplink/internal/protocol.Version=..."
+	Version = "dev"
+
 	ErrFrameTooLarge = errors.New("frame exceeds maximum size")
 )
 
