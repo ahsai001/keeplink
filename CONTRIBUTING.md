@@ -1,7 +1,9 @@
 # Contributing & Developer Guide
 
 ## 1. Prerequisites
-- **Go 1.22+** (no CGo, GCC, or external dependencies required — 100% Go standard library).
+- **Go 1.20+** (no CGo, GCC, or external dependencies required — 100% Go standard library).
+  - Use **Go 1.22+** for modern Windows (10/11, Server 2016+), Linux, and macOS.
+  - Use **Go 1.20** (`GOTOOLCHAIN=go1.20.14 ./build.sh`) when building binaries for **Windows Server 2012 R2 / Windows 7 / 8**, as Go 1.21+ dropped support for those OS versions.
 - Supported development OS: macOS, Linux, or Windows.
 
 ## 2. Running Tests
@@ -29,7 +31,11 @@ Current test suites:
 
 ## 3. Cross-Platform Build
 ```bash
+# Modern OS (Windows 10+/Server 2016+, Linux)
 ./build.sh
+
+# Legacy Windows (Windows Server 2012 R2 / Windows 7 / 8)
+GOTOOLCHAIN=go1.20.14 ./build.sh
 ```
 Build artifacts are placed in `dist/` (ignored by `.gitignore`):
 - `keeplink-client.exe` (Windows amd64, GUI System Tray without console window)

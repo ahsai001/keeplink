@@ -1,7 +1,7 @@
 # AGENTS.md — AI Coding Agent Guidelines
 
 > **Project:** KeepLink  
-> **Language / Runtime:** Go 1.22+ (100% standard library, zero external dependencies)
+> **Language / Runtime:** Go 1.20+ (100% standard library, zero external dependencies; use `GOTOOLCHAIN=go1.20.14` when targeting Windows Server 2012 R2 / Windows 7–8)
 
 This document defines the architecture, safety rules, quality gates, and project-specific conventions for AI coding agents working in this repository.
 
@@ -32,6 +32,8 @@ To cross-compile distribution packages (`dist/client`, `dist/gateway`, `dist/rel
 
 ```bash
 ./build.sh
+# Or for Windows Server 2012 R2 / Windows 7–8 compatibility:
+GOTOOLCHAIN=go1.20.14 ./build.sh
 ```
 
 ---
